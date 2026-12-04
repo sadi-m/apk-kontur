@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="APK Контур — локальная проверка ссылок в Android-приложениях. Сборка для Windows x64, инструкция и исходный код.">
+  <meta name="description" content="Проверьте ссылки в APK прямо в браузере телефона или компьютера. Файл остаётся на устройстве.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <title>APK Контур — проверка ссылок в APK</title>
   <link rel="stylesheet" href="./style.css">
 </head>
@@ -13,25 +14,39 @@
       <h1>APK Контур</h1>
       <p>Проверка ссылок в Android-приложениях</p>
     </header>
-    <section class="download" aria-labelledby="download-title">
-      <h2 id="download-title">Сборка для Windows x64</h2>
-      <p>Программа ищет HTTP- и HTTPS-адреса в APK и показывает признаки фишинга, домен назначения и пути к файлам внутри приложения. Проверка выполняется на вашем компьютере.</p>
-      <a class="button" href="https://raw.githubusercontent.com/sadi-m/apk-kontur/main/dist/APK-Kontur-Windows-x64.zip">Скачать ZIP</a>
-      <p class="note">Python входит в комплект. Поддерживаются файлы APK до 400 МБ.</p>
+    <section class="download" aria-labelledby="scan-title">
+      <h2 id="scan-title">Проверить APK в браузере</h2>
+      <p>Выберите файл APK до 400 МБ из загрузок телефона. Файл обрабатывается на устройстве.</p>
+      <label class="picker" for="apk">Файл APK</label>
+      <input id="apk" type="file" accept=".apk,application/vnd.android.package-archive">
+      <div class="actions">
+        <button id="analyze" class="button" type="button" disabled>Проверить APK</button>
+        <button id="cancel" class="secondary" type="button" hidden>Отменить</button>
+      </div>
+      <progress id="progress" aria-label="Ход проверки APK" hidden></progress>
+      <p id="status" role="status" aria-live="polite"></p>
     </section>
-    <section aria-labelledby="steps-title">
-      <h2 id="steps-title">Как проверить APK</h2>
-      <ol>
-        <li>Распакуйте архив в отдельную папку.</li>
-        <li>Запустите <code>APK-Kontur.cmd</code>. Программа откроет локальную вкладку в браузере.</li>
-        <li>Выберите APK и нажмите «Проверить APK». Готовый отчёт можно скачать в CSV.</li>
-      </ol>
-      <p class="note">Результат относится к найденным ссылкам и признакам, которые программа проверяет по встроенным правилам.</p>
+    <section id="report" aria-labelledby="verdict" hidden>
+      <h2 id="verdict" tabindex="-1"></h2>
+      <p id="counts" class="note"></p>
+      <p id="warnings" role="status" hidden></p>
+      <div id="findings"></div>
+      <div class="actions">
+        <button id="more" class="secondary" type="button" hidden>Показать ещё</button>
+        <button id="csv" class="secondary" type="button">Скачать CSV</button>
+      </div>
+      <p class="note">Итог относится к найденным адресам и правилам проверки. Сайты из APK остаются закрытыми.</p>
+    </section>
+    <section aria-labelledby="download-title">
+      <h2 id="download-title">Сборка для Windows x64</h2>
+      <p>Для локального запуска на компьютере распакуйте архив и откройте <code>APK-Kontur.cmd</code>. Python входит в комплект.</p>
+      <a class="button" href="https://raw.githubusercontent.com/sadi-m/apk-kontur/main/dist/APK-Kontur-Windows-x64.zip">Скачать ZIP</a>
     </section>
     <footer>
       <a href="https://github.com/sadi-m/apk-kontur#readme">Подробная инструкция</a>
       <a href="https://github.com/sadi-m/apk-kontur">Исходный код на GitHub</a>
     </footer>
   </main>
+  <script src="./scan.js" defer></script>
 </body>
 </html>
