@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="APK Контур — локальная проверка ссылок в Android-приложениях. Сборка для Windows x64, инструкция и исходный код.">
+  <title>APK Контур — проверка ссылок в APK</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>APK Контур</h1>
+      <p>Проверка ссылок в Android-приложениях</p>
+    </header>
+    <section class="download" aria-labelledby="download-title">
+      <h2 id="download-title">Сборка для Windows x64</h2>
+      <p>Программа ищет HTTP- и HTTPS-адреса в APK и показывает признаки фишинга, домен назначения и пути к файлам внутри приложения. Проверка выполняется на вашем компьютере.</p>
+      <a class="button" href="https://raw.githubusercontent.com/sadi-m/apk-kontur/main/dist/APK-Kontur-Windows-x64.zip">Скачать ZIP</a>
+      <p class="note">Python входит в комплект. Поддерживаются файлы APK до 400 МБ.</p>
+    </section>
+    <section aria-labelledby="steps-title">
+      <h2 id="steps-title">Как проверить APK</h2>
+      <ol>
+        <li>Распакуйте архив в отдельную папку.</li>
+        <li>Запустите <code>APK-Kontur.cmd</code>. Программа откроет локальную вкладку в браузере.</li>
+        <li>Выберите APK и нажмите «Проверить APK». Готовый отчёт можно скачать в CSV.</li>
+      </ol>
+      <p class="note">Результат относится к найденным ссылкам и признакам, которые программа проверяет по встроенным правилам.</p>
+    </section>
+    <footer>
+      <a href="https://github.com/sadi-m/apk-kontur#readme">Подробная инструкция</a>
+      <a href="https://github.com/sadi-m/apk-kontur">Исходный код на GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>

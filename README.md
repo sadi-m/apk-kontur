@@ -2,7 +2,7 @@
 
 Локальная программа для Windows, которая находит HTTP- и HTTPS-адреса в Android-приложении и отмечает ссылки с признаками фишинга. Для каждого адреса можно посмотреть домен назначения, путь к файлу внутри APK и причину оценки.
 
-**[Скачать ZIP для Windows x64](dist/APK-Kontur-Windows-x64.zip)** · [Автор проекта на GitHub — sadi-m](https://github.com/sadi-m)
+**[Страница проекта](https://sadi-m.github.io/apk-kontur/)** · **[Скачать ZIP для Windows x64](dist/APK-Kontur-Windows-x64.zip)** · [Автор проекта на GitHub — sadi-m](https://github.com/sadi-m)
 
 ## Как проверить APK
 
