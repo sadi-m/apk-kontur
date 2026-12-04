@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APK Контур</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>APK Контур</h1>
+    <p>Проверка ссылок в Android-приложениях</p>
+  </header>
+  <section class="tool" aria-label="Загрузка APK">
+    <input id="file" type="file" accept=".apk" hidden>
+    <button class="drop" id="drop" type="button">
+      <span class="file-icon" aria-hidden="true">APK</span>
+      <span class="drop-title" id="filename" dir="auto">Перетащите APK сюда</span>
+      <span class="drop-detail" id="detail">или нажмите, чтобы выбрать файл до 400 МБ</span>
+    </button>
+    <div class="actions"><button id="analyze" class="primary" type="button" disabled>Проверить APK</button></div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <details class="explanation">
+      <summary>Что именно проверяется?</summary>
+      <p>Программа читает файлы внутри APK на вашем компьютере. Для каждой найденной ссылки она показывает адрес, путь к файлу и признаки фишинга. Сайты при этом не открываются.</p>
+      <p>В отчёте виден домен из самого адреса. Узнать, куда сайт перенаправит посетителя, можно только при переходе. Приложение также может получить новые ссылки после запуска. Поэтому по такому отчёту нельзя решить, безопасно ли устанавливать APK.</p>
+    </details>
+  </section>
+  <section id="result" class="report" aria-labelledby="verdict" hidden>
+    <div class="report-head">
+      <div>
+        <h2 id="verdict" tabindex="-1"></h2>
+        <p id="counts" class="counts"></p>
+      </div>
+      <button id="export" class="secondary" type="button">Скачать CSV</button>
+    </div>
+    <div id="warning" class="coverage" hidden></div>
+    <div id="finding" class="findings" hidden></div>
+    <details id="all" class="all-links">
+      <summary id="all-title">Все найденные адреса</summary>
+    <div id="table" class="table">
+      <table>
+        <thead><tr><th>Домен и ссылка</th><th>Где найдена в APK</th><th>Оценка и причины</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <nav id="pagination" class="pagination" aria-label="Страницы отчёта" hidden>
+      <span id="range"></span>
+      <button id="previous" class="secondary" type="button">Назад</button>
+      <button id="next" class="secondary" type="button">Далее</button>
+    </nav>
+    </details>
+  </section>
+</main>
+<script src="./js/app.js"></script>
+</body>
+</html>

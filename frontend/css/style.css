@@ -1,0 +1,91 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.5 "Inter", "Segoe UI", Arial, sans-serif;
+  background: #080808;
+  color: #fafafa;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+main { max-width: 1140px; margin: auto; padding: 64px 32px }
+header { text-align: center; margin: 14px auto 36px }
+h1 { font-size: clamp(42px, 7vw, 78px); line-height: 1.08; letter-spacing: -.06em; margin: 0 }
+header p { color: #bebebe; margin: 12px 0 0; font-size: 17px }
+button { font: inherit; cursor: pointer }
+button:focus-visible, summary:focus-visible { outline: 2px solid white; outline-offset: 4px }
+button:disabled { cursor: default }
+.tool { max-width: 720px; margin: auto }
+.drop {
+  appearance: none; width: 100%; padding: 35px 20px; min-height: 208px; display: grid;
+  justify-items: center; align-content: center; gap: 6px; border: 1px dashed #737373;
+  background: #131313; color: white; border-radius: 18px; transition: background .16s, border-color .16s;
+}
+.drop:hover:enabled, .drop.dragging { border-color: white; background: #212121 }
+.drop.dragging { outline: 2px solid white; outline-offset: 4px }
+.file-icon {
+  display: grid; place-items: end center; padding-bottom: 5px; width: 38px; height: 45px;
+  border: 1.5px solid #e8e8e8; border-radius: 4px; background: #1d1d1d;
+  position: relative; font: bold 10px/1 "IBM Plex Mono", Consolas, monospace; margin-bottom: 10px;
+}
+.file-icon::after {
+  content: ""; position: absolute; right: 3px; top: 3px; width: 8px; height: 8px;
+  border-left: 1px solid #aaa; border-bottom: 1px solid #aaa;
+}
+.drop-title { max-width: 100%; font-size: clamp(18px, 3vw, 24px); font-weight: 600; overflow-wrap: anywhere }
+.muted, .drop-detail { color: #b7b7b7; font-size: 14px }
+.actions { display: flex; justify-content: center; margin: 18px 0 }
+.primary, .secondary {
+  padding: 11px 22px; border: 1px solid #555; border-radius: 9px;
+  font-weight: 600; line-height: 1.35;
+}
+.primary { background: white; color: black; border-color: white }
+.primary:hover:enabled { background: #d7d7d7 }
+.primary:disabled { background: #303030; border-color: #363636; color: #a7a7a7 }
+.secondary { background: #191919; color: white; font-size: 14px }
+.secondary:hover:enabled { background: #303030 }
+.secondary:disabled { color: #858585; border-color: #333 }
+.status { padding: 12px; text-align: center; background: #1d1d1d; border-radius: 8px; overflow-wrap: anywhere }
+.status:empty { display: none }
+.explanation { margin-top: 25px; padding: 14px 0; border-top: 1px solid #383838; font-size: 14px; color: #c3c3c3 }
+summary { width: fit-content; color: #e5e5e5; cursor: pointer }
+.explanation p { margin: 10px 0 0 }
+.report { margin-top: 48px; border-top: 1px solid #525252; padding-top: 26px }
+.report-head, .pagination { display: flex; align-items: center; gap: 12px; justify-content: space-between; flex-wrap: wrap }
+h2 { margin: 0; font-size: clamp(22px, 4vw, 32px); line-height: 1.2; letter-spacing: -.035em }
+.counts { color: #c7c7c7; margin: 6px 0 0 }
+.verdict { padding: 14px 16px; border-left: 5px solid #888; border-radius: 12px; background: #191919 }
+.verdict.detected, .verdict.inconclusive { border-color: #f5b83d; background: #2a210d; color: #ffe9b8 }
+.verdict.detected.high { border-color: #ff666b; background: #2a1213; color: #ffd9da }
+.verdict.not_detected { border-color: #3ecf74; background: #0f2418; color: #cfffe0 }
+.findings { display: grid; gap: 12px; margin-top: 20px }
+.finding-card { min-width: 0; overflow-wrap: anywhere; border: 1px solid #3c3c3c; border-left: 4px solid #f5b83d; border-radius: 10px; padding: 14px 16px; background: #151515 }
+.finding-card.high { border-left-color: #ff666b }
+.badge { display: inline-block; font-size: 13px; font-weight: 650; color: #ffe9b8 }
+.high .badge { color: #ffd9da }
+.finding-card h3 { margin: 7px 0 3px; font-size: 17px }
+.locations { margin-top: 12px; color: #bbb; font-size: 13px }
+.locations code { display: block }
+.locations details { margin-top: 6px }
+.all-links { margin-top: 22px }
+.coverage { border-left: 3px solid #ddd; background: #191919; padding: 12px 15px; margin-top: 18px }
+.coverage p { margin: 0 }
+.coverage details { margin-top: 8px }
+.table { overflow-x: auto; margin: 22px 0 12px; border: 1px solid #3c3c3c; border-radius: 12px }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px }
+th, td { padding: 15px; vertical-align: top; text-align: left; overflow-wrap: anywhere }
+thead { background: #191919 }
+th { font-size: 13px; font-weight: 600; color: #ccc }
+tr + tr td, tbody tr:first-child td { border-top: 1px solid #333 }
+td:first-child, th:first-child { width: 40% }
+.host { display: block; font-size: 15px; margin-bottom: 4px }
+code { font: 13px/1.55 "IBM Plex Mono", Consolas, monospace; color: #ccc; white-space: pre-wrap }
+.flag { font-weight: 650 }
+.reason { margin: 7px 0 0; color: #ccc }
+.pagination { justify-content: flex-end; color: #b7b7b7; font-size: 14px }
+[hidden] { display: none !important }
+@media (max-width: 680px) {
+  main { padding: 38px 16px }
+  .report-head { align-items: flex-start }
+  table { min-width: 655px }
+  header { margin-top: 8px }
+}
+@media (prefers-reduced-motion: reduce) { .drop { transition: none } }
